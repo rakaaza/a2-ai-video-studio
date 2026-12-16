@@ -3,10 +3,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
 <title>A2 AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1421;color:#f5f7fc;font-family:Arial,sans-serif}
+header{padding:20px;background:#151f30;border-bottom:1px solid #29364b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold;color:#64b5ff}
+.logo span{color:white}
+main{max-width:900px;margin:auto;padding:18px}
+.hero{background:linear-gradient(130deg,#174d83,#38336d);padding:23px;border-radius:17px;margin:15px 0 25px}
+.hero h2{margin-top:0;font-size:23px}
+p{color:#aab7ca;line-height:1.6;font-size:13px}
+button{border:0;border-radius:9px;padding:12px 16px;background:#3289ed;color:white;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#182438;border:1px solid #2b3c55;border-radius:13px;padding:17px;cursor:pointer}
+.card:active{background:#263b5a}
+.card b{display:block;margin:9px 0}
+.card small{color:#aab7ca}
+.icon{font-size:27px}
+h2{font-size:20px}
+.section{margin-top:28px}
+input,select,textarea{width:100%;background:#101a2a;color:white;border:1px solid #354761;border-radius:9px;padding:13px;margin:8px 0 17px;font-size:14px}
+label{font-size:13px;color:#c6d1e1}
+.page{display:none}
+.page.active{display:block}
+.back{background:#29374d;margin-bottom:18px}
+.project{background:#182438;padding:14px;border-radius:10px;margin:10px 0}
+.empty{text-align:center;padding:22px;background:#182438;border-radius:12px}
+footer{text-align:center;padding:30px;color:#74839b;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{margin-top:8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
 </head>
 <body>
-<h1>A2 AI Video Studio</h1>
-<p>Welcome to your AI video studio!</p>
+<header>
+<div class="logo">A2 <span>AI VIDEO STUDIO</span></div>
+<div>⚙️</div>
+</header>
+<main>
+
+<section id="home" class="page active">
+<div class="hero">
+<h2>Create Amazing Videos with AI</h2>
+<p>Turn your ideas into professional video projects.</p>
+<button onclick="showPage('create')">＋ Create New Video</button>
+</div>
+
+<h2>Production Studio</h2>
+<p>Choose your production tools.</p>
+
+<div class="grid">
+<div class="card" onclick="showPage('create')">
+<div class="icon">✍️</div><b>AI Script</b><small>Write video narration</small>
+</div>
+<div class="card" onclick="showPage('storyboard')">
+<div class="icon">🎬</div><b>Storyboard</b><small>Plan video scenes</small>
+</div>
+<div class="card" onclick="showPage('images')">
+<div class="icon">🖼️</div><b>AI Images</b><small>Create image prompts</small>
+</div>
+<div class="card" onclick="showPage('voice')">
+<div class="icon">🎙️</div><b>AI Voice</b><small>Voice generation</small>
+</div>
+<div class="card" onclick="showPage('subtitles')">
+<div class="icon">💬</div><b>Subtitles</b><small>Create captions</small>
+</div>
+<div class="card" onclick="showPage('music')">
+<div class="icon">🎵</div><b>Music & SFX</b><small>Audio production</small>
+</div>
+<div class="card" onclick="showPage('editor')">
+<div class="icon">🎞️</div><b>Video Editor</b><small>Arrange your video</small>
+</div>
+<div class="card" onclick="showPage('export')">
+<div class="icon">📥</div><b>Export Video</b><small>Prepare MP4 output</small>
+</div>
+</div>
+
+<div class="section">
+<h2>My Projects</h2>
+<div id="projects"></div>
+</div>
+</section>
+
+<section id="create" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>Create New Video</h2>
+<label>Video Title</label>
+<input id="title" placeholder="What If Earth Stopped Rotating?">
+<label>Category</label>
+<select id="category">
+<option>Science</option>
+<option>What If</option>
+<option>Mystery</option>
+<option>Animals</option>
+<option>Technology</option>
+<option>History</option>
+<option>Horror</option>
+</select>
+<label>Language</label>
+<select id="language">
+<option>English</option>
+<option>Indonesian</option>
+</select>
+<label>Video Format</label>
+<select id="format">
+<option>Shorts 9:16</option>
+<option>Long Video 16:9</option>
+</select>
+<label>Duration</label>
+<select id="duration">
+<option>30 Seconds</option>
+<option>60 Seconds</option>
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+<button onclick="createProject()">Save Project</button>
+<p id="notice"></p>
+</section>
+
+<section id="storyboard" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>🎬 Storyboard Studio</h2>
+<label>Scene description</label>
+<textarea id="scene" rows="5" placeholder="Describe your video scene..."></textarea>
+<button onclick="makePrompt('scene','sceneResult')">Prepare Scene Prompt</button>
+<p id="sceneResult"></p>
+</section>
+
+<section id="images" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>🖼️ Image Prompt Studio</h2>
+<label>Describe your image</label>
+<textarea id="imagePrompt" rows="5" placeholder="Describe the image you want to create..."></textarea>
+<button onclick="makePrompt('imagePrompt','imageResult')">Prepare Image Prompt</button>
+<p id="imageResult"></p>
+</section>
+
+<section id="voice" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>🎙️ Voice Studio</h2>
+<label>Narration Text</label>
+<textarea id="voiceText" rows="5" placeholder="Write your narration here..."></textarea>
+<label>Voice Language</label>
+<select id="voiceLanguage">
+<option>English</option>
+<option>Indonesian</option>
+</select>
+<button onclick="speakText()">Test Browser Voice</button>
+<p class="muted">Browser voice is a local test, not professional AI voice generation.</p>
+</section>
+
+<section id="subtitles" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>💬 Subtitle Studio</h2>
+<label>Enter subtitle text</label>
+<textarea id="subtitleText" rows="5" placeholder="Paste your narration here..."></textarea>
+<button onclick="makePrompt('subtitleText','subtitleResult')">Prepare Subtitle Text</button>
+<p id="subtitleResult"></p>
+</section>
+
+<section id="music" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>🎵 Music & Sound Effects</h2>
+<p>Plan the audio atmosphere of your video.</p>
+<select id="musicStyle">
+<option>Cinematic</option>
+<option>Mystery</option>
+<option>Horror</option>
+<option>Science Documentary</option>
+<option>Adventure</option>
+</select>
+<button onclick="makePrompt('musicStyle','musicResult')">Create Music Brief</button>
+<p id="musicResult"></p>
+</section>
+
+<section id="editor" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>🎞️ Video Editor</h2>
+<p>Select a video file to preview.</p>
+<input type="file" id="videoFile" accept="video/*">
+<video id="videoPreview" controls style="width:100%;border-radius:12px"></video>
+<p>Video preview only. Full editing and rendering will be added later.</p>
+</section>
+
+<section id="export" class="page">
+<button class="back" onclick="showPage('home')">← Dashboard</button>
+<h2>📥 Export Video</h2>
+<p>Your project files will be prepared for final rendering.</p>
+<p>MP4 rendering engine is planned for a future development stage.</p>
+</section>
+
+</main>
+<footer>A2 AI Video Studio · Version 1.0</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function createProject(){
+const title=document.getElementById('title').value.trim();
+if(!title){alert('Please enter a video title');return;}
+const p={
+title:title,
+category:category.value,
+language:language.value,
+format:format.value,
+duration:duration.value
+};
+let data=JSON.parse(localStorage.getItem('a2projects')||'[]');
+data.push(p);
+localStorage.setItem('a2projects',JSON.stringify(data));
+document.getElementById('title').value='';
+document.getElementById('notice').textContent='Project saved successfully!';
+renderProjects();
+}
+function renderProjects(){
+const data=JSON.parse(localStorage.getItem('a2projects')||'[]');
+const box=document.getElementById('projects');
+box.innerHTML='';
+if(!data.length){
+box.innerHTML='<div class="empty">No projects yet.</div>';
+return;
+}
+data.forEach(p=>{
+const el=document.createElement('div');
+el.className='project';
+const name=document.createElement('b');
+name.textContent=p.title;
+const info=document.createElement('p');
+info.textContent=p.category+' · '+p.language+' · '+p.format+' · '+p.duration;
+el.append(name,info);
+box.appendChild(el);
+});
+}
+function makePrompt(input,result){
+const text=document.getElementById(input).value;
+if(!text){alert('Please enter some text');return;}
+const output=document.getElementById(result);
+output.textContent='Prepared: '+text;
+}
+function speakText(){
+const text=document.getElementById('voiceText').value;
+if(!text){alert('Enter narration first');return;}
+if(!('speechSynthesis' in window)){
+alert('Browser voice is not supported');return;
+}
+const utterance=new SpeechSynthesisUtterance(text);
+utterance.lang=voiceLanguage.value==='English'?'en-US':'id-ID';
+speechSynthesis.cancel();
+speechSynthesis.speak(utterance);
+}
+document.getElementById('videoFile').addEventListener('change',function(){
+const file=this.files[0];
+if(file){
+document.getElementById('videoPreview').src=URL.createObjectURL(file);
+}
+});
+renderProjects();
+</script>
 </body>
 </html>
